@@ -8,6 +8,7 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
+  const [searching, setSearching] = useState(false);
   const messagesEndRef = useRef(null);
 
   // Suggested questions
@@ -34,6 +35,11 @@ function App() {
     setMessages([...newMessages, { role: "assistant", content: "" }]);
     setInputValue("");
     setLoading(true);
+    setSearching(true);
+
+    if (messages.content && searching) {
+      setSearching(false);
+    }
 
     try {
       // const response = await fetch(`${API_URL}/api/chat`, {
@@ -164,9 +170,15 @@ function App() {
               ))}
               {loading && (
                 <div className="typing-indicator">
-                  <span></span>
-                  <span></span>
-                  <span></span>
+                  {searching ? (
+                    "🔍 Searching Jumie's CV..."
+                  ) : (
+                    <>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </>
+                  )}
                 </div>
               )}
               <div ref={messagesEndRef} />
