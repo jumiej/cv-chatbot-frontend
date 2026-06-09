@@ -1,6 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import jumiePhoto from "./assets/jumiePhoto.png";
+import {
+  Sparkles,
+  GraduationCap,
+  Laptop,
+  Microscope,
+  BriefcaseBusiness,
+  Rocket,
+} from "lucide-react";
 
 function App() {
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3002";
@@ -126,14 +134,29 @@ function App() {
         {messages.length === 0 && (
           <div className="welcome-screen">
             <div className="welcome-card">
-              <h2>👋 Welcome!</h2>
+              <h2>Welcome!</h2>
               <p>I'm an AI assistant trained on Jumie's CV. Ask me about:</p>
               <ul className="features-list">
-                <li>🎓 Education & Qualifications</li>
-                <li>💻 Technical Skills & Expertise</li>
-                <li>🔬 Research & Publications</li>
-                <li>💼 Work Experience</li>
-                <li>🚀 Projects & Achievements</li>
+                <li>
+                  <GraduationCap className="icons" strokeWidth={1.5} />
+                  Education & Qualifications
+                </li>
+                <li>
+                  <Laptop className="icons" strokeWidth={1.5} />
+                  Technical Skills & Expertise
+                </li>
+                <li>
+                  <Microscope className="icons" strokeWidth={1.5} />
+                  Research & Publications
+                </li>
+                <li>
+                  <BriefcaseBusiness className="icons" strokeWidth={1.5} />
+                  Work Experience
+                </li>
+                <li>
+                  <Rocket className="icons" strokeWidth={1.5} /> Projects &
+                  Achievements
+                </li>
               </ul>
               <p className="try-asking">Try asking:</p>
               <div className="suggested-questions">
