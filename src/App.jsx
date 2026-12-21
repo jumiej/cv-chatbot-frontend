@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
-import jumiePhoto from "./assets/jumiePhoto.png";
+import jumiePhoto from "./assets/headShoot5.png";
 import {
   Sparkles,
   GraduationCap,
